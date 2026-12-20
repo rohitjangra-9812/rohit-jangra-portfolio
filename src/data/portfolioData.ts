@@ -27,6 +27,8 @@ export interface TimelineMilestone {
 
 export const MARQUEE_ITEMS = [
   'SwiftPay Gateway',
+  'Emtrex Experience',
+  'IoT Systems Certified',
   'Career Goal GPS',
   'CNN + LSTM Vision',
   'ISRO Certified',
@@ -48,6 +50,18 @@ export const JOURNEY_TIMELINE: TimelineMilestone[] = [
     title: 'Founder & Lead Architect — SwiftPay Gateway',
     organization: 'Live Production Fintech Build',
     detail: 'Architected deterministic checkout orchestration, velocity checks, and merchant settlement flows.',
+  },
+  {
+    year: 'Experience',
+    title: 'Industry Experience at Emtrex',
+    organization: 'Emtrex',
+    detail: 'Gained hands-on professional exposure contributing to software engineering workflows, product execution, and technical problem solving.',
+  },
+  {
+    year: 'Completed',
+    title: 'Internet of Things (IoT) Course Completion',
+    organization: 'Verified Technical Coursework',
+    detail: 'Completed structured IoT training covering connected sensor architectures, microcontroller telemetry, and cloud data integration.',
   },
   {
     year: 'Active',
@@ -111,19 +125,19 @@ export const HERO_STATS: StatMetric[] = [
     context: 'Live Fintech Payment Gateway',
   },
   {
-    value: 'ISRO',
+    value: 'Emtrex',
+    label: 'Industry Experience',
+    context: 'Applied Engineering & Product',
+  },
+  {
+    value: 'ISRO · IoT',
     label: 'Certified Technologist',
-    context: 'AI, Remote Sensing & Spatial Tech',
+    context: 'Spatial AI & Connected Systems',
   },
   {
     value: 'BITSoM',
     label: 'Pitch Fest 2026 Finalist',
     context: 'Vertex Builders’ Cohort',
-  },
-  {
-    value: 'CSCI',
-    label: 'Intervention Officer',
-    context: 'CyberSecurity Council of India',
   },
 ];
 
@@ -137,6 +151,26 @@ export const CREDENTIALS: CredentialItem[] = [
     description:
       'Specializing in machine learning architectures, neural sequence models, distributed backend systems, and applied cryptography.',
     highlight: 'Core Focus: Deep Learning · Full-Stack Systems · Secure Infrastructure',
+  },
+  {
+    id: 'emtrex-experience',
+    title: 'Industry Experience — Emtrex',
+    organization: 'Emtrex',
+    period: 'Company Experience',
+    category: 'Industry Experience',
+    description:
+      'Worked within Emtrex on practical engineering and technical delivery workflows, strengthening production coding discipline, collaboration, and execution speed.',
+    highlight: 'Focus: Production Engineering · Product Delivery · Team Collaboration',
+  },
+  {
+    id: 'iot-course',
+    title: 'Internet of Things (IoT) Course Completion',
+    organization: 'IoT Technical Certification Program',
+    period: 'Completed Course',
+    category: 'IoT & Embedded Systems',
+    description:
+      'Completed hands-on coursework covering sensor networks, microcontroller fundamentals, telemetry protocols, and bridging edge devices with cloud applications.',
+    highlight: 'Applied Focus: Connected Devices · Sensor Telemetry · Cloud Integration',
   },
   {
     id: 'isro-cert',
@@ -180,8 +214,8 @@ export const TECHNICAL_ARSENAL = [
     items: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Express', 'REST & Webhooks', 'Payment Orchestration'],
   },
   {
-    domain: 'Cybersecurity & Cloud',
-    items: ['Threat Triage', 'Fraud Risk Scoring', 'API Hardening', 'OAuth & JWT', 'PostgreSQL', 'Vercel & Linux'],
+    domain: 'IoT & Cyber Defense',
+    items: ['IoT Telemetry', 'Sensor Integration', 'Threat Triage', 'Fraud Risk Scoring', 'API Hardening', 'OAuth & JWT'],
   },
 ];
 

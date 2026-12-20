@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Award, Cpu, GraduationCap, Shield } from 'lucide-react';
+import { Award, Building2, Cpu, GraduationCap, Radio, Shield } from 'lucide-react';
 import {
   CREDENTIALS,
   JOURNEY_TIMELINE,
@@ -9,7 +9,14 @@ import {
 import { useReveal } from '../utils/useReveal';
 import { SplitWordHeading } from './KineticText';
 
-const CREDENTIAL_ICONS = [GraduationCap, Cpu, Award, Shield];
+const CREDENTIAL_ICON_MAP = {
+  'osgu-btech': GraduationCap,
+  'emtrex-experience': Building2,
+  'iot-course': Radio,
+  'isro-cert': Cpu,
+  'bitsom-vertex': Award,
+  'csci-officer': Shield,
+};
 type ProfileTab = 'stack' | 'timeline';
 
 export function AboutCredentialsSection() {
@@ -35,10 +42,12 @@ export function AboutCredentialsSection() {
               security.
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-400">
-              As Founder of <span className="text-cyan-300">SwiftPay Gateway</span> and a Cyber
-              Crime Volunteer &amp; Intervention Officer at the{' '}
+              Alongside founding <span className="text-cyan-300">SwiftPay Gateway</span>, gaining
+              company experience at <span className="text-slate-100">Emtrex</span>, completing{' '}
+              <span className="text-slate-100">IoT</span> technical coursework, and serving as a
+              Cyber Crime Volunteer &amp; Intervention Officer at the{' '}
               <span className="text-slate-200">CyberSecurity Council of India</span>, I build
-              digital products that are both intelligent and resilient against real-world abuse.
+              digital products engineered for real-world reliability and security.
             </p>
           </div>
 
@@ -158,9 +167,10 @@ export function AboutCredentialsSection() {
             text="Academic, National & Leadership Credentials"
           />
 
-          <div ref={credsRef} className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div ref={credsRef} className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {CREDENTIALS.map((cred, index) => {
-              const Icon = CREDENTIAL_ICONS[index % CREDENTIAL_ICONS.length];
+              const Icon =
+                CREDENTIAL_ICON_MAP[cred.id as keyof typeof CREDENTIAL_ICON_MAP] ?? Award;
               const spot = spotlightPos[cred.id];
 
               return (

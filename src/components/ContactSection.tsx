@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   Check,
   CheckCircle2,
@@ -21,16 +21,24 @@ import {
   type ContactFormInput,
   type InquiryType,
 } from '../utils/portfolioLogic';
+import {
+  buildInquiryRecord,
+  type InquiryRecord,
+  type TaskStatus,
+} from '../utils/inquiryAutomation';
 import { SplitWordHeading } from './KineticText';
+import { InquiryWorkflowPanel, type WorkflowConfigStatus } from './InquiryWorkflowPanel';
 
 type CopyField = 'email' | 'phone' | 'location' | 'message';
 
 interface SubmittedState {
   input: ContactFormInput;
   deliveredVia: 'resend' | 'smtp' | 'client_dispatch';
+  webhookTriggered?: boolean;
   mailtoHref: string;
   gmailHref: string;
   formattedText: string;
+  record: InquiryRecord;
 }
 
 const INITIAL_FORM: ContactFormInput = {
@@ -46,6 +54,59 @@ export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedData, setSubmittedData] = useState<SubmittedState | null>(null);
   const [copiedField, setCopiedField] = useState<CopyField | null>(null);
+  const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
+  const [workflowConfig, setWorkflowConfig] = useState<WorkflowConfigStatus | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/inquiries')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { inquiries?: InquiryRecord[]; config?: WorkflowConfigStatus } | null) => {
+        if (!active || !data) return;
+        if (Array.isArray(data.inquiries)) setInquiries(data.inquiries);
+        if (data.config) setWorkflowConfig(data.config);
+      })
+      .catch(() => {
+        // Silently keep empty state when offline
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleUpdateTaskStatus = async (id: string, nextStatus: TaskStatus) => {
+    setInquiries((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, task: { ...item.task, status: nextStatus } } : item
+      )
+    );
+    try {
+      const res = await fetch(`/api/inquiries/${encodeURIComponent(id)}/task`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: nextStatus }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { record?: InquiryRecord };
+        if (data.record) {
+          setInquiries((prev) =>
+            prev.map((item) => (item.id === id ? data.record! : item))
+          );
+        }
+      }
+    } catch {
+      // Optimistic local state remains updated
+    }
+  };
+
+  const handleDeleteInquiry = async (id: string) => {
+    setInquiries((prev) => prev.filter((item) => item.id !== id));
+    try {
+      await fetch(`/api/inquiries/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    } catch {
+      // Optimistic removal remains
+    }
+  };
 
   const handleCopy = async (field: CopyField, value: string) => {
     try {
@@ -106,22 +167,33 @@ export function ContactSection() {
       if (response.ok) {
         const data = (await response.json()) as {
           deliveredVia?: 'resend' | 'smtp' | 'client_dispatch';
+          webhookTriggered?: boolean;
           mailtoHref?: string;
           gmailHref?: string;
           formattedText?: string;
+          record?: InquiryRecord;
         };
 
         const deliveredVia = data.deliveredVia ?? 'client_dispatch';
         const mailtoHref = data.mailtoHref ?? fallbackMailto;
         const gmailHref = data.gmailHref ?? fallbackGmail;
         const formattedText = data.formattedText ?? fallbackText;
+        const record =
+          data.record ??
+          buildInquiryRecord(formState, {
+            deliveredVia,
+            recipientEmail: PROFILE.email,
+          });
 
+        setInquiries((prev) => [record, ...prev.filter((item) => item.id !== record.id)]);
         setSubmittedData({
           input: { ...formState },
           deliveredVia,
+          webhookTriggered: data.webhookTriggered,
           mailtoHref,
           gmailHref,
           formattedText,
+          record,
         });
 
         if (deliveredVia === 'client_dispatch') {
@@ -135,12 +207,18 @@ export function ContactSection() {
       setIsSubmitting(false);
     }
 
+    const localRecord = buildInquiryRecord(formState, {
+      deliveredVia: 'client_dispatch',
+      recipientEmail: PROFILE.email,
+    });
+    setInquiries((prev) => [localRecord, ...prev]);
     setSubmittedData({
       input: { ...formState },
       deliveredVia: 'client_dispatch',
       mailtoHref: fallbackMailto,
       gmailHref: fallbackGmail,
       formattedText: fallbackText,
+      record: localRecord,
     });
     triggerMailtoDispatch(fallbackMailto);
   };
@@ -445,6 +523,20 @@ export function ContactSection() {
                       {submittedData.input.inquiryType}
                     </span>
                   </div>
+                  <div className="flex justify-between gap-4 border-b border-slate-800/80 pb-2">
+                    <span className="text-slate-400">Auto-Task Created</span>
+                    <span className="text-right font-mono text-xs text-emerald-300">
+                      {submittedData.record.automation.category} · {submittedData.record.automation.priority} · {submittedData.record.task.slaLabel}
+                    </span>
+                  </div>
+                  <div className="flex justify-between gap-4 border-b border-slate-800/80 pb-2">
+                    <span className="text-slate-400">Auto-Acknowledgment</span>
+                    <span className="text-right font-mono text-xs text-slate-200">
+                      {submittedData.record.autoAck.status === 'sent'
+                        ? `Sent to ${submittedData.record.autoAck.to}`
+                        : `Queued draft for ${submittedData.record.autoAck.to}`}
+                    </span>
+                  </div>
                   <div className="pt-1">
                     <span className="block text-slate-400">Details</span>
                     <p className="mt-1 text-slate-200 whitespace-pre-wrap">
@@ -503,6 +595,13 @@ export function ContactSection() {
             )}
           </div>
         </div>
+
+        <InquiryWorkflowPanel
+          inquiries={inquiries}
+          config={workflowConfig}
+          onUpdateTaskStatus={handleUpdateTaskStatus}
+          onDeleteInquiry={handleDeleteInquiry}
+        />
       </div>
     </section>
   );
