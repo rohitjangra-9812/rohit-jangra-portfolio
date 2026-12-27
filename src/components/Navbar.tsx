@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { useVoiceGreeting } from '../utils/useVoiceGreeting';
 
 const NAV_LINKS = [
   { id: 'about', label: 'About', href: '#about' },
@@ -12,6 +13,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
+  const voice = useVoiceGreeting();
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
@@ -76,8 +78,47 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Unobtrusive voice greeting controls + primary action */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          {voice.supported && (
+            <div
+              data-voice-control="true"
+              className="flex items-center rounded-lg border border-slate-800/80 bg-slate-900/50 p-0.5"
+              role="group"
+              aria-label="Welcome voice greeting controls"
+            >
+              <button
+                type="button"
+                onClick={voice.toggleMute}
+                aria-pressed={voice.isMuted}
+                aria-label={voice.isMuted ? 'Unmute welcome greeting' : 'Mute welcome greeting'}
+                title={voice.isMuted ? 'Unmute welcome greeting' : 'Mute welcome greeting'}
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                  voice.isMuted
+                    ? 'text-slate-500 hover:bg-slate-800/80 hover:text-slate-200'
+                    : voice.isSpeaking
+                      ? 'bg-cyan-500/15 text-cyan-300'
+                      : 'text-slate-400 hover:bg-slate-800/80 hover:text-cyan-300'
+                }`}
+              >
+                {voice.isMuted ? (
+                  <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={voice.replay}
+                aria-label="Replay welcome greeting"
+                title="Replay welcome greeting"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 transition-colors duration-150 hover:bg-slate-800/80 hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
           <a
             href="#contact"
             className="hidden sm:inline-flex items-center justify-center rounded-lg bg-cyan-400 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors duration-150 hover:bg-cyan-300 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060911]"

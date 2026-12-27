@@ -27,8 +27,9 @@ export interface TimelineMilestone {
 
 export const MARQUEE_ITEMS = [
   'SwiftPay Gateway',
-  'Emtrex Experience',
-  'IoT Systems Certified',
+  'CyberTrace SOC',
+  'IoT Internship · Emtrex',
+  'IoT Course Completed',
   'Career Goal GPS',
   'CNN + LSTM Vision',
   'ISRO Certified',
@@ -52,10 +53,10 @@ export const JOURNEY_TIMELINE: TimelineMilestone[] = [
     detail: 'Architected deterministic checkout orchestration, velocity checks, and merchant settlement flows.',
   },
   {
-    year: 'Experience',
-    title: 'Industry Experience at Emtrex',
+    year: 'Internship',
+    title: 'IoT Internship at Emtrex',
     organization: 'Emtrex',
-    detail: 'Gained hands-on professional exposure contributing to software engineering workflows, product execution, and technical problem solving.',
+    detail: 'Completed hands-on IoT internship focused on connected sensor workflows, device telemetry integration, embedded prototyping, and technical delivery.',
   },
   {
     year: 'Completed',
@@ -126,8 +127,8 @@ export const HERO_STATS: StatMetric[] = [
   },
   {
     value: 'Emtrex',
-    label: 'Industry Experience',
-    context: 'Applied Engineering & Product',
+    label: 'IoT Internship',
+    context: 'Connected Devices & Telemetry',
   },
   {
     value: 'ISRO · IoT',
@@ -154,13 +155,13 @@ export const CREDENTIALS: CredentialItem[] = [
   },
   {
     id: 'emtrex-experience',
-    title: 'Industry Experience — Emtrex',
+    title: 'IoT Internship — Emtrex',
     organization: 'Emtrex',
-    period: 'Company Experience',
+    period: 'IoT Internship',
     category: 'Industry Experience',
     description:
-      'Worked within Emtrex on practical engineering and technical delivery workflows, strengthening production coding discipline, collaboration, and execution speed.',
-    highlight: 'Focus: Production Engineering · Product Delivery · Team Collaboration',
+      'Completed an IoT internship at Emtrex working on connected device workflows, sensor telemetry pipelines, hardware-to-cloud integration, and production delivery.',
+    highlight: 'Focus: IoT Engineering · Sensor Telemetry · Embedded Prototyping',
   },
   {
     id: 'iot-course',
@@ -323,5 +324,30 @@ export const PROJECTS: ProjectItem[] = [
     impactMetric: 'Supports Rapid Cyber Fraud Triage',
     imageUrl: '/src/assets/images/project_cyber_shield_1794911789815.jpg',
     imageAlt: 'CyberShield threat radar and packet anomaly inspection interface',
+  },
+  {
+    id: 'cybertrace-soc',
+    title: 'CyberTrace SOC',
+    subtitle: 'Real-time cybersecurity simulation & threat-tracing web portal prototype',
+    category: 'Cybersecurity',
+    year: '2026',
+    role: 'Creator & Security Systems Engineer',
+    summary:
+      'Engineered an interactive Security Operations Center (SOC) prototype that simulates live intrusion telemetry, maps lateral attack paths across network nodes, and traces incident escalation timelines in real time.',
+    architecture: [
+      'Event-driven telemetry simulator generating realistic alert streams, severity tiers, and lateral movement traces',
+      'Interactive attack-path node correlation linking source threat actors, intermediary relays, and target assets',
+      'Chronological incident timeline matrix supporting containment playbooks and analyst triage workflows',
+    ],
+    pipelineStages: [
+      'Telemetry Ingestion',
+      'Alert Correlation Engine',
+      'Attack-Path Tracing',
+      'Containment Timeline',
+    ],
+    stack: ['TypeScript', 'React', 'Threat Simulation', 'SOC Telemetry', 'Incident Response', 'Tailwind CSS'],
+    impactMetric: 'Real-Time SOC Threat-Tracing Prototype',
+    imageUrl: '/src/assets/images/project_cybertrace_soc_1798349553512.jpg',
+    imageAlt: 'CyberTrace SOC real-time threat-tracing attack-path map and incident timeline interface',
   },
 ];

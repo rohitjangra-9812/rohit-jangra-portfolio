@@ -74,13 +74,17 @@ test('buildGmailComposeHref generates pre-filled Gmail compose URL', () => {
 });
 
 test('filterProjects filters accurately by category', () => {
-  assert.equal(filterProjects(PROJECTS, 'All').length, 4);
+  assert.equal(filterProjects(PROJECTS, 'All').length, 5);
   const fintech = filterProjects(PROJECTS, 'Fintech');
   assert.equal(fintech.length, 1);
   assert.equal(fintech[0].id, 'swiftpay-gateway');
 
   const aiml = filterProjects(PROJECTS, 'AI & ML');
   assert.equal(aiml.length, 2);
+
+  const cyber = filterProjects(PROJECTS, 'Cybersecurity');
+  assert.equal(cyber.length, 2);
+  assert.ok(cyber.some((project) => project.id === 'cybertrace-soc'));
 });
 
 test('computeTiltTransform computes bounded tilt angles and glare positions', () => {

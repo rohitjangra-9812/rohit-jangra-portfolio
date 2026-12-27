@@ -42,8 +42,8 @@ export function AboutCredentialsSection() {
               security.
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-400">
-              Alongside founding <span className="text-cyan-300">SwiftPay Gateway</span>, gaining
-              company experience at <span className="text-slate-100">Emtrex</span>, completing{' '}
+              Alongside founding <span className="text-cyan-300">SwiftPay Gateway</span>, completing
+              an <span className="text-slate-100">IoT Internship at Emtrex</span> and{' '}
               <span className="text-slate-100">IoT</span> technical coursework, and serving as a
               Cyber Crime Volunteer &amp; Intervention Officer at the{' '}
               <span className="text-slate-200">CyberSecurity Council of India</span>, I build
